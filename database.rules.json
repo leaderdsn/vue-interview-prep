@@ -5,6 +5,11 @@
     "interviewPrep": {
       ".read": false,
       ".write": false,
+      "deliveryInterview": {
+        "experience": {
+          ".read": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email === root.child('interviewPrep/deliveryInterview/ownerEmail').val()"
+        }
+      },
       "users": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true",

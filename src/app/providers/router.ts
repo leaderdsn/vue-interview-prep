@@ -1,6 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+import { useSessionStore } from '@/entities/session'
 import { findLevel, MAX_TOPICS } from '@/entities/track'
+import { useDeliveryInterviewStore } from '@/features/delivery-interview-access'
 import { DELIVERY_INTERVIEW, QUIZ_STEP, ROUTE_NAMES } from '@/shared/config'
 
 import type { RouteLocationNormalized, RouteLocationRaw, RouteRecordRaw } from 'vue-router'
@@ -36,6 +38,12 @@ const routes: RouteRecordRaw[] = [
     path: DELIVERY_INTERVIEW.path,
     name: ROUTE_NAMES.deliveryInterview,
     component: () => import('@/pages/delivery-interview').then((m) => m.DeliveryInterviewPage),
+    async beforeEnter() {
+      const session = useSessionStore()
+      const interview = useDeliveryInterviewStore()
+      await session.restore().catch(() => undefined)
+      return (await interview.load()) || { name: ROUTE_NAMES.home, replace: true }
+    },
   },
   {
     path: '/level/:levelId/:step?',

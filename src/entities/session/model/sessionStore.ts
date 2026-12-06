@@ -121,6 +121,15 @@ export const useSessionStore = defineStore('session', () => {
     if (available && readSignedIn()) listen().catch(fail)
   }
 
+  /** Для прямых ссылок: дождаться восстановления, прежде чем решать, есть ли доступ. */
+  async function restore() {
+    if (!available || !readSignedIn()) return
+    await listen()
+    const { auth } = await loadFirebase()
+    await auth.authStateReady()
+    user.value = toSessionUser(auth.currentUser)
+  }
+
   /** Общая обёртка входа: флаг занятости, сброс ошибки, запоминание входа. */
   async function attempt(action: (sdk: Awaited<ReturnType<typeof loadFirebase>>) => Promise<unknown>) {
     busy.value = true
@@ -248,6 +257,7 @@ export const useSessionStore = defineStore('session', () => {
     busy,
     error,
     init,
+    restore,
     signIn,
     signInWithEmail,
     signUpWithEmail,

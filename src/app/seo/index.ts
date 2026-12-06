@@ -45,7 +45,7 @@ export function installSeo(router: Router) {
     if (failure) return
     const meta = routeMeta(to)
     applyHead(meta, ctx)
-    // Служебные страницы (админка) в статистику не попадают.
-    if (to.name !== ROUTE_NAMES.admin) trackPageView(meta.title)
+    // Служебные и личные страницы в статистику не попадают.
+    if (to.name !== ROUTE_NAMES.admin && to.name !== ROUTE_NAMES.deliveryInterview) trackPageView(meta.title)
   })
 }

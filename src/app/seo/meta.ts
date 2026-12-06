@@ -100,11 +100,7 @@ export function homeMeta(ctx: SeoContext, tracks: readonly SeoTrack[]): PageMeta
 }
 
 export function deliveryInterviewMeta(ctx: SeoContext): PageMeta {
-  return {
-    title: `${DELIVERY_INTERVIEW.title}: подготовка за 8 часов | ${ctx.appTitle}`,
-    description: DELIVERY_INTERVIEW.description,
-    path: DELIVERY_INTERVIEW.path,
-  }
+  return privateMeta(ctx, 'Личная подготовка', DELIVERY_INTERVIEW.path)
 }
 
 export function topicMeta(ctx: SeoContext, track: SeoTrack, level: SeoLevel, step: number): PageMeta {

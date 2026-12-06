@@ -22,6 +22,11 @@ export default defineConfig(({ command, isPreview, mode }) => {
 
   return {
     base: command === 'build' || isPreview ? '/vue-interview-prep/' : '/',
+    server: {
+      fs: {
+        deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**', '**/delivery-interview.local.json'],
+      },
+    },
     plugins: [
       vue(),
       // Автоимпорт только для компонентов PrimeVue. Собственные компоненты импортируются явно,

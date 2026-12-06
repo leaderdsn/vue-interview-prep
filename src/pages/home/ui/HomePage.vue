@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useProgressStore } from '@/entities/progress'
+import { useSessionStore } from '@/entities/session'
 import { findLevel, LEVEL_LABELS, TRACK_CATEGORIES, TRACKS } from '@/entities/track'
+import { useDeliveryInterviewStore } from '@/features/delivery-interview-access'
 import { ManageProgress } from '@/features/manage-progress'
 import { DELIVERY_INTERVIEW, ROUTE_NAMES } from '@/shared/config'
 import { TrackGrid } from '@/widgets/track-grid'
@@ -11,8 +13,12 @@ import { TrackGrid } from '@/widgets/track-grid'
 import type { TrackCategory } from '@/entities/track'
 
 const progress = useProgressStore()
+const session = useSessionStore()
+const interview = useDeliveryInterviewStore()
 const route = useRoute()
 const router = useRouter()
+
+watch(() => session.user, () => { void interview.load() }, { immediate: true })
 
 type CategoryFilter = TrackCategory | 'all'
 
@@ -89,7 +95,7 @@ const resume = computed(() => {
       </div>
     </section>
 
-    <section class="home-page__vacancy" aria-labelledby="vacancy-title">
+    <section v-if="interview.experience" class="home-page__vacancy" aria-labelledby="vacancy-title">
       <div>
         <p class="home-page__hint">Разбор вакансии · {{ DELIVERY_INTERVIEW.reference }}</p>
         <h2 id="vacancy-title" class="home-page__subtitle">{{ DELIVERY_INTERVIEW.title }}</h2>

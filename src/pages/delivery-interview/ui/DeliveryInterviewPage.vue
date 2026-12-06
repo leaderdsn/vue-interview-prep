@@ -1,11 +1,22 @@
 <script setup lang="ts">
+import { watch } from 'vue'
+import { useRouter } from 'vue-router'
+
+import { useDeliveryInterviewStore } from '@/features/delivery-interview-access'
 import { DELIVERY_INTERVIEW, ROUTE_NAMES } from '@/shared/config'
 
-import { agenda, experienceStories, questions } from '../model/prep'
+import { agenda, questions } from '../model/prep'
+
+const interview = useDeliveryInterviewStore()
+const router = useRouter()
+
+watch(() => interview.experience, (experience) => {
+  if (!experience) void router.replace({ name: ROUTE_NAMES.home })
+}, { immediate: true })
 </script>
 
 <template>
-  <div class="delivery-prep">
+  <div v-if="interview.experience" class="delivery-prep">
     <header class="delivery-prep__hero">
       <RouterLink :to="{ name: ROUTE_NAMES.home }">← Все направления</RouterLink>
       <p class="delivery-prep__eyebrow">{{ DELIVERY_INTERVIEW.reference }} · Логистика и транспорт</p>
@@ -41,18 +52,14 @@ import { agenda, experienceStories, questions } from '../model/prep'
     <section id="experience" class="delivery-prep__section" aria-labelledby="experience-title">
       <h2 id="experience-title">Как рассказать о своём опыте</h2>
       <h3>Самопрезентация на 2 минуты</h3>
-      <p>«Я фронтенд-разработчик. Работал с Vue, фильтрами и пагинацией в интерфейсах, где важно восстановить состояние по ссылке и не делать лишних запросов. Например, в одном из списков перед первой загрузкой мы нормализовали URL: сохраняли переданные параметры и подставляли номер страницы по умолчанию. В другом случае ограничили загрузку активной вкладкой.</p>
-      <p>Из транспортных задач могу рассказать об интеграции GPS. Для карты в API не хватало стабильного идентификатора транспорта и фильтрации по наименованию. Я сформулировал требования к контракту и обсудил их с backend-командой.</p>
-      <p>В задаче контроля дат доставки я бы применил тот же подход: сначала выяснил бы, что означает дата для оператора, какие ограничения проверяет сервер и как восстановить статус операции после обрыва связи. Затем разложил бы по отдельности состояние списка, выбор строк и статус изменения».</p>
+      <p v-for="paragraph in interview.experience.intro" :key="paragraph">{{ paragraph }}</p>
       <h3>Что уточнить перед разговором с рекрутером</h3>
       <ul>
-        <li><strong>Фронтенд, JS и TS:</strong> в истории есть фронтенд-задачи с 2021 года. Сверьте фактические периоды работы и использование каждого языка с порогами 4 года, 3 года и 1,5 года соответственно.</li>
-        <li><strong>Vue 3 / Composition API и Nuxt:</strong> для Vue есть пример с composable фильтров. Сверьте версию и период использования с порогом в 1 год. Год коммерческого Nuxt по заметкам не подтверждён: если есть отдельный проект, подготовьте версию, режим рендеринга, сроки и свой вклад.</li>
-        <li><strong>Командные инструменты:</strong> история GitLab даёт примеры работы с задачами и MR. Уточните фактический период относительно порога в 1 год и назовите инструменты, которыми пользовались.</li>
+        <li v-for="item in interview.experience.checklist" :key="item">{{ item }}</li>
       </ul>
       <h3>Рабочие истории для технических вопросов</h3>
       <p>Перед интервью уточните, что сделали лично и что было результатом команды. Если известен только статус MR, достаточно сказать, что его влили.</p>
-      <article v-for="story in experienceStories" :id="story.id" :key="story.id" class="delivery-prep__story">
+      <article v-for="story in interview.experience.stories" :id="story.id" :key="story.id" class="delivery-prep__story">
         <h4>{{ story.title }}</h4>
         <p>{{ story.story }}</p>
         <p><strong>Если попросят развить ответ:</strong> {{ story.followUp }}</p>

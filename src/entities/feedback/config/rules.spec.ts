@@ -22,7 +22,7 @@ import type * as SharedLib from '@/shared/lib'
 type Json = null | boolean | number | string | { [key: string]: Json }
 type Tree = { [key: string]: Json }
 type RuleNode = { [key: string]: RuleNode | string | boolean | string[] }
-type Auth = { uid: string; token: { firebase: { sign_in_provider: string } } } | null
+type Auth = { uid: string; token: { firebase: { sign_in_provider: string }; email?: string; email_verified?: boolean } } | null
 type Query = { orderByChild?: string; equalTo?: string }
 
 const RULES = (rulesFile as unknown as { rules: RuleNode }).rules
@@ -228,6 +228,28 @@ function submission(id: string, uid: string, overrides: Record<string, unknown> 
 }
 
 const item = (db: ReturnType<typeof createDb>, id: string) => read(db.tree, [...split(FEEDBACK_PATH), id]) as Tree | null
+
+describe('database.rules.json: личная подготовка', () => {
+  it('только подтверждённый владелец читает опыт; настройки и запись закрыты для клиентов', () => {
+    const email = 'owner@example.test'
+    const db = createDb({ interviewPrep: { deliveryInterview: { ownerEmail: email, experience: { intro: 'Пример' } } } })
+    const auth = (email: string, verified: boolean): Auth => ({
+      uid: 'user', token: { firebase: { sign_in_provider: 'password' }, email, email_verified: verified },
+    })
+    const owner = auth(email, true)
+    const path = 'interviewPrep/deliveryInterview'
+
+    expect(db.read(owner, `${path}/experience`)).toBe(true)
+    expect(db.read(auth(email, false), `${path}/experience`)).toBe(false)
+    expect(db.read(auth('other@example.test', true), `${path}/experience`)).toBe(false)
+    expect(db.read(null, `${path}/experience`)).toBe(false)
+    expect(db.read(anonymous('anon'), `${path}/experience`)).toBe(false)
+    expect(db.read(owner, path)).toBe(false)
+    expect(db.read(owner, `${path}/ownerEmail`)).toBe(false)
+    expect(db.update(owner, { [`${path}/ownerEmail`]: 'other@example.test' })).toBe(false)
+    expect(db.update(owner, { [`${path}/experience`]: { intro: 'Замена' } })).toBe(false)
+  })
+})
 
 describe('database.rules.json: замечания', () => {
   it('анонимный аккаунт отправляет замечание вместе с отметкой частоты', () => {
