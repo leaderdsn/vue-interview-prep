@@ -7,7 +7,7 @@
   gap: ds.$space-8
   padding-block: ds.$space-8
 
-  h1, h2, h3, p, ul, ol
+  h1, h2, h3, h4, p, ul, ol
     margin: 0
 
   h1
@@ -39,7 +39,7 @@
     flex-wrap: wrap
     gap: ds.$space-3 ds.$space-5
 
-  &__agenda > li, details
+  &__agenda > li, &__story, details
     padding: ds.$space-4
     border: 1px solid var(--p-content-border-color)
     border-radius: ds.$radius-lg
@@ -54,8 +54,11 @@
     color: var(--p-text-muted-color)
     font-size: ds.$font-size-sm
 
-  details
+  &__story, details
     width: 100%
+
+  &__story
+    scroll-margin-top: 5rem
 
   summary
     cursor: pointer
