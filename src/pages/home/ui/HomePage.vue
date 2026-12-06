@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useProgressStore } from '@/entities/progress'
 import { findLevel, LEVEL_LABELS, TRACK_CATEGORIES, TRACKS } from '@/entities/track'
 import { ManageProgress } from '@/features/manage-progress'
-import { ROUTE_NAMES } from '@/shared/config'
+import { DELIVERY_INTERVIEW, ROUTE_NAMES } from '@/shared/config'
 import { TrackGrid } from '@/widgets/track-grid'
 
 import type { TrackCategory } from '@/entities/track'
@@ -87,6 +87,17 @@ const resume = computed(() => {
           <Button as="a" :href="href" icon="pi pi-play" :label="`Продолжить: ${resume.label}`" @click="navigate" />
         </RouterLink>
       </div>
+    </section>
+
+    <section class="home-page__vacancy" aria-labelledby="vacancy-title">
+      <div>
+        <p class="home-page__hint">Разбор вакансии · {{ DELIVERY_INTERVIEW.reference }}</p>
+        <h2 id="vacancy-title" class="home-page__subtitle">{{ DELIVERY_INTERVIEW.title }}</h2>
+        <p class="home-page__hint">{{ DELIVERY_INTERVIEW.description }}</p>
+      </div>
+      <RouterLink v-slot="{ navigate, href }" :to="{ name: ROUTE_NAMES.deliveryInterview }" custom>
+        <Button as="a" :href="href" label="Открыть план подготовки" @click="navigate" />
+      </RouterLink>
     </section>
 
     <section class="home-page__tracks" aria-labelledby="tracks-title">

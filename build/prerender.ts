@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path'
 
 import {
   absoluteUrl,
+  deliveryInterviewMeta,
   homeMeta,
   levelName,
   notFoundMeta,
@@ -11,6 +12,7 @@ import {
   topicMeta,
   topicPath,
 } from '../src/app/seo/meta.ts'
+import { DELIVERY_INTERVIEW } from '../src/shared/config/deliveryInterview.ts'
 
 import type { PageMeta, SeoContext, SeoTrack } from '../src/app/seo/meta.ts'
 import type { Plugin, ResolvedConfig } from 'vite'
@@ -91,6 +93,8 @@ function buildPages(ctx: SeoContext, base: string, tracks: SeoTrack[], levels: M
   const pages: Page[] = []
 
   const home = homeMeta(ctx, tracks)
+  const interview = deliveryInterviewMeta(ctx)
+  const interviewTitle = escapeHtml(DELIVERY_INTERVIEW.title)
   const renderTrack = (track: SeoTrack) => {
     const items = track.levels
       .map(
@@ -107,7 +111,11 @@ function buildPages(ctx: SeoContext, base: string, tracks: SeoTrack[], levels: M
   }).join('')
   pages.push({
     meta: home,
-    body: `<main class="app-main"><h1>${escapeHtml(ctx.appTitle)}</h1><p>${escapeHtml(home.description)}</p>${trackList}</main>`,
+    body: `<main class="app-main"><h1>${escapeHtml(ctx.appTitle)}</h1><p>${escapeHtml(home.description)}</p><p><a href="${href(interview.path)}">Подготовка к вакансии ${interviewTitle} за 8 часов</a></p>${trackList}</main>`,
+  })
+  pages.push({
+    meta: interview,
+    body: `<main class="app-main"><nav><a href="${href('/')}">Все направления</a></nav><h1>${interviewTitle}</h1><p>${escapeHtml(interview.description)}</p></main>`,
   })
 
   for (const track of tracks) {

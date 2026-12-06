@@ -1,0 +1,62 @@
+@use '@/shared/styles' as ds
+
+.delivery-prep
+  +ds.container
+  max-width: 62rem
+  display: grid
+  gap: ds.$space-8
+  padding-block: ds.$space-8
+
+  h1, h2, h3, p, ul, ol
+    margin: 0
+
+  h1
+    font-size: clamp(1.75rem, 4vw, 2.5rem)
+    line-height: ds.$line-height-tight
+
+  ul, ol
+    padding-inline-start: ds.$space-6
+
+  li + li
+    margin-block-start: ds.$space-2
+
+  a
+    color: var(--p-primary-color)
+    text-decoration: underline
+
+  &__hero, &__section
+    display: grid
+    justify-items: start
+    gap: ds.$space-4
+    scroll-margin-top: 5rem
+
+  &__eyebrow
+    color: var(--p-text-muted-color)
+    font-size: ds.$font-size-sm
+
+  nav
+    display: flex
+    flex-wrap: wrap
+    gap: ds.$space-3 ds.$space-5
+
+  &__agenda > li, details
+    padding: ds.$space-4
+    border: 1px solid var(--p-content-border-color)
+    border-radius: ds.$radius-lg
+    background: var(--app-card)
+
+    > :not(:first-child)
+      margin-block-start: ds.$space-2
+
+  &__agenda span
+    display: inline-block
+    margin-inline-start: ds.$space-2
+    color: var(--p-text-muted-color)
+    font-size: ds.$font-size-sm
+
+  details
+    width: 100%
+
+  summary
+    cursor: pointer
+    font-weight: 600

@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { findLevel, MAX_TOPICS } from '@/entities/track'
-import { QUIZ_STEP, ROUTE_NAMES } from '@/shared/config'
+import { DELIVERY_INTERVIEW, QUIZ_STEP, ROUTE_NAMES } from '@/shared/config'
 
 import type { RouteLocationNormalized, RouteLocationRaw, RouteRecordRaw } from 'vue-router'
 
@@ -31,6 +31,11 @@ const routes: RouteRecordRaw[] = [
     path: '/',
     name: ROUTE_NAMES.home,
     component: () => import('@/pages/home').then((m) => m.HomePage),
+  },
+  {
+    path: DELIVERY_INTERVIEW.path,
+    name: ROUTE_NAMES.deliveryInterview,
+    component: () => import('@/pages/delivery-interview').then((m) => m.DeliveryInterviewPage),
   },
   {
     path: '/level/:levelId/:step?',

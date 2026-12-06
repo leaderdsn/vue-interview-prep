@@ -43,6 +43,21 @@
     width: 100%
     height: 0.5rem
 
+  &__vacancy
+    display: flex
+    flex-wrap: wrap
+    justify-content: space-between
+    align-items: center
+    gap: ds.$space-4
+    padding: ds.$space-5
+    border: 1px solid var(--p-content-border-color)
+    border-radius: ds.$radius-lg
+    background: var(--app-card)
+
+    > div
+      display: grid
+      gap: ds.$space-2
+
   &__manage
     display: grid
     gap: ds.$space-3

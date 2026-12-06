@@ -3,7 +3,7 @@ import { env, QUIZ_STEP, ROUTE_NAMES } from '@/shared/config'
 import { trackPageView } from '@/shared/lib'
 
 import { applyHead } from './head'
-import { homeMeta, levelName, notFoundMeta, privateMeta, quizMeta, topicMeta } from './meta'
+import { deliveryInterviewMeta, homeMeta, levelName, notFoundMeta, privateMeta, quizMeta, topicMeta } from './meta'
 
 import type { PageMeta, SeoContext } from './meta'
 import type { RouteLocationNormalized, Router } from 'vue-router'
@@ -21,6 +21,7 @@ declare module 'vue-router' {
 
 export function routeMeta(route: Pick<RouteLocationNormalized, 'name' | 'params' | 'path' | 'meta'>): PageMeta {
   if (route.name === ROUTE_NAMES.home) return homeMeta(ctx, TRACKS)
+  if (route.name === ROUTE_NAMES.deliveryInterview) return deliveryInterviewMeta(ctx)
   if (route.name === ROUTE_NAMES.level) {
     const found = findLevel(String(route.params.levelId))
     if (found) {

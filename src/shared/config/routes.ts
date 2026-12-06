@@ -1,5 +1,6 @@
 export const ROUTE_NAMES = {
   home: 'home',
+  deliveryInterview: 'delivery-interview',
   level: 'level',
   admin: 'admin',
   notFound: 'not-found',

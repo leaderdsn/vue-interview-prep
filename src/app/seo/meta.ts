@@ -1,6 +1,8 @@
 // Заголовки, описания и структурированные данные для каждого маршрута.
 // Используется роутером в браузере и плагином пререндера при сборке (build/prerender.ts),
-// поэтому у файла нет импортов: при сборке он выполняется без алиасов приложения.
+// поэтому импорты должны работать без алиасов приложения.
+
+import { DELIVERY_INTERVIEW } from '../../shared/config/deliveryInterview.ts'
 
 export type SeoLevel = {
   id: string
@@ -94,6 +96,14 @@ export function homeMeta(ctx: SeoContext, tracks: readonly SeoTrack[]): PageMeta
         inLanguage: 'ru',
       },
     ],
+  }
+}
+
+export function deliveryInterviewMeta(ctx: SeoContext): PageMeta {
+  return {
+    title: `${DELIVERY_INTERVIEW.title}: подготовка за 8 часов | ${ctx.appTitle}`,
+    description: DELIVERY_INTERVIEW.description,
+    path: DELIVERY_INTERVIEW.path,
   }
 }
 
